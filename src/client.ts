@@ -167,9 +167,14 @@ export async function startClient(
         // what the editor hides instead of indexing it and dropping it later.
         // The inlay hint toggles ride along for the same reason: the first
         // hint request should not race the initial configuration push.
+        //
+        // The extension declares no `untrustedWorkspaces` support, so VS Code
+        // only activates it in a trusted workspace. Saying so keeps the server
+        // from asking a second time before it runs the project's tools.
         initializationOptions: {
             ...collectIndexFilters(folder),
-            ...collectInlayHintOptions(folder)
+            ...collectInlayHintOptions(folder),
+            workspaceTrusted: vscode.workspace.isTrusted
         },
         middleware: {
             async provideHover(document, position, token, next) {
