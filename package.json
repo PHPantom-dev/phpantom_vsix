@@ -121,6 +121,11 @@
             {
                 "command": "phpantom.regenerateModelAnnotations",
                 "title": "PHPantom: Regenerate Model Annotations"
+            },
+            {
+                "command": "phpantom.copyReference",
+                "title": "Copy Reference",
+                "category": "PHPantom"
             }
         ],
         "menus": {
@@ -144,6 +149,10 @@
                 {
                     "command": "phpantom.regenerateModelAnnotations",
                     "when": "workspaceFolderCount != 0"
+                },
+                {
+                    "command": "phpantom.copyReference",
+                    "when": "editorLangId == php || editorLangId == blade"
                 }
             ],
             "explorer/context": [
@@ -151,6 +160,13 @@
                     "command": "phpantom.newLaravelClass",
                     "when": "explorerResourceIsFolder && workspaceFolderCount != 0",
                     "group": "navigation@100"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "phpantom.copyReference",
+                    "when": "editorLangId == php || editorLangId == blade",
+                    "group": "navigation@1.46"
                 }
             ]
         },
@@ -217,7 +233,15 @@
                     "description": "Subdirectory of the workspace folder that holds the PHP project, for example api when composer.json lives in api/. The language server treats it as the project root, and PHP files outside it get no language features. When empty, the workspace folder itself is the project root."
                 }
             }
-        }
+        },
+        "keybindings": [
+            {
+                "command": "phpantom.copyReference",
+                "key": "ctrl+alt+shift+c",
+                "mac": "cmd+alt+shift+c",
+                "when": "editorTextFocus && (editorLangId == php || editorLangId == blade)"
+            }
+        ]
     },
     "scripts": {
         "compile": "node esbuild.js",

@@ -11,6 +11,7 @@ import {
     startClient,
     StartedClient
 } from "./client";
+import { registerCopyReferenceCommand } from "./copyReference";
 import {
     checkForServerUpdate,
     clearDownloadedServer,
@@ -56,6 +57,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     registerPhpLanguageConfiguration(context);
 
     registerHoverCommands(context);
+
+    registerCopyReferenceCommand(context);
 
     registerInlayHintCommands(context);
 
