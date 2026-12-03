@@ -61,6 +61,7 @@ All commands are in the command palette under **PHPantom:**.
 | Check for Server Update | Check for a newer server release. |
 | Clear Downloaded Language Server | Remove cached server binaries. |
 | Toggle Inlay Hints | Show or hide all PHPantom inlay hints at once. |
+| Copy Reference | Copy the fully qualified reference of the symbol under the cursor (`\App\User::save()`), or the file path and line. Also in the editor context menu, on `Ctrl+Alt+Shift+C` (`Cmd+Alt+Shift+C` on macOS). |
 | Show Logs | Open the log viewer. |
 | Run Artisan Command | Pick and run an artisan command. |
 | New Laravel Class... | Generate a class via `artisan make:*`. |
