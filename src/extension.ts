@@ -664,6 +664,14 @@ async function handleUpdateResult(
         return;
     }
 
+    // No server has been resolved yet, for example when the extension was
+    // activated by composer.json and no PHP file is open. There is nothing to
+    // restart: the first server to start resolves the latest cached binary.
+    if (!manual && !resolvedServerPath) {
+        setReadyStatus(context);
+        return;
+    }
+
     if (resolvedServerPath === result.serverPath) {
         if (manual) {
             vscode.window.showInformationMessage(`PHPantom language server is current (${result.releaseTag}).`);
